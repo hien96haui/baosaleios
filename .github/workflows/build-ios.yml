@@ -1,0 +1,32 @@
+name: Build iOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Test ORDERS and Refresh
+        run: |
+          node tests/read_count.test.js
+          node tests/refresh_orders.test.js
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build unsigned iPhone app
+        run: xcodebuild -project MayzingSaleNotifier.xcodeproj -scheme MayzingSaleNotifier -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package unsigned IPA (requires signing before installation)
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/MayzingSaleNotifier.app Payload/
+          zip -qr Mayzing_Sale_Notifier_iOS_V1.0_UNSIGNED.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mayzing_Sale_Notifier_iOS_V1.0_UNSIGNED
+          path: Mayzing_Sale_Notifier_iOS_V1.0_UNSIGNED.ipa
+          if-no-files-found: error
