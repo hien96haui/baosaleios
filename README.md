@@ -26,3 +26,4 @@ Upload nội dung thư mục này vào gốc repo, kể cả thư mục ẩn `.g
 ## Kiểm tra
 `node tests/read_count.test.js` và `node tests/refresh_orders.test.js` chạy các fixture mô phỏng ORDERS/Refresh. Môi trường tạo source hiện tại là Linux, không có Xcode/iOS SDK, chưa compile hoặc test app trên iPhone thật; workflow GitHub phải chạy thành công và thiết bị phải được thử mới xác nhận hoạt động. Selector Mayzing dựa trên giao diện Android đã biết, chưa xác minh phiên Mayzing thật trên WKWebView.
 # baosaleios
+# baosaleios
